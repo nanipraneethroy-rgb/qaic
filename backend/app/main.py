@@ -1,19 +1,23 @@
 """FastAPI entry point. More routers are added in later steps."""
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from pathlib import Path
 
 from app.api import demo, health, routes
 
 app = FastAPI(title="SHEI-Q API", version="0.1.0")
 
-# The frontend only calls this API for actions; data comes from Supabase.
+# Allow local dev, configured origins (comma-separated), and Vercel preview/prod domains.
+_extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", *_extra_origins],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
