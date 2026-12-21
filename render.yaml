@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: shei-q
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: OFFLINE_MODE
+        value: "true"
