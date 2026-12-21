@@ -1,0 +1,9 @@
+# Pinned quantum & scientific stack verified together on Python 3.14 (Windows).
+# Install after requirements.txt:
+#   pip install -r requirements-quantum.txt
+qiskit==2.6.3
+qiskit-aer==0.18.4
+qiskit-optimization==0.7.0
+qiskit-ibm-runtime==0.53.0
+scipy==1.18.1
+scikit-learn==1.10.0

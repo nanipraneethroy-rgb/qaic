@@ -19,6 +19,23 @@ def _env(name: str) -> str:
     return os.getenv(name, "").strip()
 
 
+def _env_int(name: str, default: int) -> int:
+    raw = _env(name)
+    return int(raw) if raw else default
+
+
+def _env_float(name: str, default: float) -> float:
+    raw = _env(name)
+    return float(raw) if raw else default
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    raw = _env(name).lower()
+    if not raw:
+        return default
+    return raw in {"1", "true", "yes"}
+
+
 @dataclass(frozen=True)
 class Settings:
     supabase_url: str
@@ -27,6 +44,13 @@ class Settings:
     ibm_quantum_token: str
     ibm_backend: str
     offline_requested: bool
+    max_qubits: int = 14
+    qaoa_reps: int = 2
+    qaoa_shots: int = 4000
+    qaoa_maxiter: int = 100
+    cvar_alpha: float = 0.2
+    use_noisy_sim: bool = True
+    seed: int = 42
 
     @property
     def supabase_configured(self) -> bool:
@@ -50,5 +74,12 @@ def get_settings() -> Settings:
         supabase_service_role_key=_env("SUPABASE_SERVICE_ROLE_KEY"),
         ibm_quantum_token=_env("IBM_QUANTUM_TOKEN"),
         ibm_backend=_env("IBM_BACKEND"),
-        offline_requested=_env("OFFLINE_MODE").lower() in {"1", "true", "yes"},
+        offline_requested=_env_bool("OFFLINE_MODE", False),
+        max_qubits=_env_int("MAX_QUBITS", 14),
+        qaoa_reps=_env_int("QAOA_REPS", 2),
+        qaoa_shots=_env_int("QAOA_SHOTS", 4000),
+        qaoa_maxiter=_env_int("QAOA_MAXITER", 100),
+        cvar_alpha=_env_float("CVAR_ALPHA", 0.2),
+        use_noisy_sim=_env_bool("USE_NOISY_SIM", True),
+        seed=_env_int("SEED", 42),
     )
