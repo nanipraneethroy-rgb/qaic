@@ -1,0 +1,35 @@
+{
+  "name": "SHEI-Q sample fleet",
+  "city": "Bengaluru",
+  "config": {
+    "reserve_soc_pct": 10,
+    "max_deliveries_per_vehicle": 2,
+    "max_payload_kg": 600,
+    "avg_speed_kmh": 30,
+    "congestion_default": 0.0,
+    "w_lateness": 0.1,
+    "w_v2v_loss": 1.0,
+    "v2v_efficiency": 0.9,
+    "v2v_block_kwh": 5.0
+  },
+  "vehicles": [
+    {"id": "EV-1", "name": "Volt 1", "lat": 12.9352, "lng": 77.6245, "battery_soc": 82, "battery_soh": 97, "capacity_kwh": 40, "load_kg": 0, "status": "idle"},
+    {"id": "EV-2", "name": "Volt 2", "lat": 12.9784, "lng": 77.6408, "battery_soc": 64, "battery_soh": 94, "capacity_kwh": 40, "load_kg": 0, "status": "idle"},
+    {"id": "EV-3", "name": "Volt 3", "lat": 12.9141, "lng": 77.5600, "battery_soc": 47, "battery_soh": 91, "capacity_kwh": 30, "load_kg": 0, "status": "idle"},
+    {"id": "EV-4", "name": "Volt 4", "lat": 13.0358, "lng": 77.5970, "battery_soc": 28, "battery_soh": 88, "capacity_kwh": 30, "load_kg": 0, "status": "idle"},
+    {"id": "EV-5", "name": "Volt 5", "lat": 12.9985, "lng": 77.5530, "battery_soc": 71, "battery_soh": 96, "capacity_kwh": 50, "load_kg": 0, "status": "idle"}
+  ],
+  "deliveries": [
+    {"id": "D-1", "dest_lat": 12.9758, "dest_lng": 77.6050, "weight_kg": 45,  "deadline_min": 60,  "priority": 2},
+    {"id": "D-2", "dest_lat": 13.0035, "dest_lng": 77.5647, "weight_kg": 120, "deadline_min": 75,  "priority": 1},
+    {"id": "D-3", "dest_lat": 12.9166, "dest_lng": 77.6101, "weight_kg": 80,  "deadline_min": 90,  "priority": 2},
+    {"id": "D-4", "dest_lat": 13.1007, "dest_lng": 77.5963, "weight_kg": 200, "deadline_min": 120, "priority": 3},
+    {"id": "D-5", "dest_lat": 12.9116, "dest_lng": 77.6474, "weight_kg": 60,  "deadline_min": 70,  "priority": 1},
+    {"id": "D-6", "dest_lat": 12.8452, "dest_lng": 77.6602, "weight_kg": 150, "deadline_min": 110, "priority": 2}
+  ],
+  "charging_stations": [
+    {"id": "CS-1", "name": "MG Road Hub",      "lat": 12.9755, "lng": 77.6068, "total_chargers": 6, "free_chargers": 3, "rate_kw": 50, "wait_min": 5},
+    {"id": "CS-2", "name": "Koramangala Fast", "lat": 12.9279, "lng": 77.6271, "total_chargers": 4, "free_chargers": 1, "rate_kw": 60, "wait_min": 15},
+    {"id": "CS-3", "name": "Hebbal Depot",     "lat": 13.0350, "lng": 77.5900, "total_chargers": 8, "free_chargers": 5, "rate_kw": 22, "wait_min": 0}
+  ]
+}
